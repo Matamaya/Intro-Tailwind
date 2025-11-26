@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Hacer que dark:* dependa de la clase .dark en el árbol */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================
+   Capa de tema (tokens)
+   ========================== */
+@layer theme {
+  @theme {
+    --color-brand: #6223f7;
+  }
+}
+
+/* ==========================
+   Componentes reutilizables
+   ========================== */
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 font-medium 
+           transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 
+           focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed
+           cursor-pointer active:scale-95;
+  }
+
+  .btn-brand {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm hover:shadow;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 
+           dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white;
+  }
+  
+  .card {
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm;
+  }
+}
+
+/* Estilos inline temporales */
+.nav-link {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #8623f7;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-link:hover {
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.dark .nav-link {
+  color: #d1d5db;
+}
+
+.dark .nav-link:hover {
+  color: #f9fafb;
+  background-color: #374151;
+}
+
+.active-nav-link {
+  font-weight: bold;
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.dark .active-nav-link {
+  color: #60a5fa;
+  background-color: rgba(30, 58, 138, 0.3);
+}
+
+.btn-primary {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  color: white;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to right, #1d4ed8, #6d28d9);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.card-hover {
+  transition: transform 0.3s;
+}
+
+.card-hover:hover {
+  transform: translateY(-0.25rem);
+}
+
